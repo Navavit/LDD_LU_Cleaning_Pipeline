@@ -7,13 +7,12 @@ notebook = {
             "metadata": {},
             "source": [
                 "# เตรียมข้อมูลการใช้ประโยชน์ที่ดิน (LDD Land Use) ฉบับ Lightweight (GIS)\n",
-                "สำหรับจัดทำฐานข้อมูล Phenology ของพืชเศรษฐกิจหลักของประเทศไทย\n",
                 "\n",
                 "**วัตถุประสงค์:**\n",
                 "- **ทำให้ไฟล์มีขนาดเบาที่สุด:** ตัดฟิลด์ที่ไม่จำเป็นทิ้งทั้งหมด เก็บเฉพาะฟิลด์ที่สำคัญคือ `LU_CODE`, `LU_GROUP`, `Area_sqm`, `Area_Rai`, `year` และ `province`\n",
                 "- **คำนวณพื้นที่ใหม่ (Recalculate Area):** ประมวลผลตารางพื้นที่ใหม่เป็นตารางเมตรและไร่ โดยทำทีละจังหวัดเพื่อป้องกันปัญหา RAM เต็ม\n",
                 "- **ชดเชยข้อมูล `LU_CODE` ที่แหว่งไป:** ด้วยข้อมูลจาก LUL2_CODE หรือ LUL1_CODE ก่อนตัดคอลัมน์ทิ้ง\n",
-                "- **สร้างกลุ่มพืช (`LU_GROUP`) ลงใน GeoPackage โดยตรง:** เพื่อให้พร้อมสำหรับงาน Phenology\n",
+                "- **สร้างกลุ่มพืช (`LU_GROUP`) ลงใน GeoPackage โดยตรง:** เพื่อให้พร้อมสำหรับนำไปใช้งานต่อ\n",
                 "- **สร้างไฟล์ `LU_Lookup.csv`:** แยกต่างหาก เพื่อใช้สำหรับดูชื่อเต็ม (`LU_NAME`)\n",
                 "- **คืนพื้นที่ว่างในไฟล์ (VACUUM):** เพื่อลดขนาดไฟล์ .gpkg จาก 5.8 GB ให้เล็กที่สุด\n"
             ]
@@ -40,7 +39,7 @@ notebook = {
             "metadata": {},
             "source": [
                 "## 1. สำเนาไฟล์ GeoPackage\n",
-                "ทำสำเนาไฟล์ต้นฉบับมาเป็นไฟล์เวอร์ชันเบา (`ldd_phenology_light.gpkg`)"
+                "ทำสำเนาไฟล์ต้นฉบับมาเป็นไฟล์เวอร์ชันเบา (`ldd_lu_clean.gpkg`)"
             ]
         },
         {
@@ -50,7 +49,7 @@ notebook = {
             "outputs": [],
             "source": [
                 "original_file = 'merge_landuse_32647@256804.gpkg'\n",
-                "light_file = 'ldd_phenology_light.gpkg'\n",
+                "light_file = 'ldd_lu_clean.gpkg'\n",
                 "\n",
                 "print(f\"กำลังคัดลอกไฟล์ {original_file} -> {light_file}\")\n",
                 "start_time = time.time()\n",
@@ -102,7 +101,7 @@ notebook = {
             "metadata": {},
             "source": [
                 "## 3. สร้างคอลัมน์การจัดกลุ่มพืช (LU_GROUP) ลงใน GeoPackage โดยตรง\n",
-                "เพื่อให้นำไปใช้งานสร้างฐานข้อมูล Phenology ได้ทันที"
+                "เพื่อให้นำไปใช้งานต่อไปได้ทันที"
             ]
         },
         {
